@@ -1,26 +1,265 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020408;
+  --foreground: #f8fafc;
+  
+  --card: rgba(11, 15, 25, 0.45);
+  --card-border: rgba(255, 255, 255, 0.04);
+  
+  --success: #00ffaa;
+  --success-glow: rgba(0, 255, 170, 0.15);
+  
+  --info: #00d2ff;
+  --info-glow: rgba(0, 210, 255, 0.15);
+  
+  --warning: #ff8800;
+  --warning-glow: rgba(255, 136, 0, 0.15);
+  
+  --danger: #ff2a5f;
+  --danger-glow: rgba(255, 42, 95, 0.15);
+  
+  --agent: #b646ff;
+  --agent-glow: rgba(182, 70, 255, 0.15);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  
+  --color-neon-success: var(--success);
+  --color-neon-info: var(--info);
+  --color-neon-warning: var(--warning);
+  --color-neon-danger: var(--danger);
+  --color-neon-agent: var(--agent);
+  
+  --font-sans: var(--font-geist-sans), "Outfit", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Fira Code", monospace;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(0, 210, 255, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(182, 70, 255, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(0, 255, 170, 0.02) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
 }
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(2, 4, 8, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Glassmorphic panels */
+.glass-card {
+  background: rgba(8, 12, 22, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(12, 18, 30, 0.65);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.01);
+}
+
+/* Glow effects */
+.glow-success {
+  box-shadow: 0 0 15px var(--success-glow);
+  border-color: var(--success);
+}
+.glow-info {
+  box-shadow: 0 0 15px var(--info-glow);
+  border-color: var(--info);
+}
+.glow-warning {
+  box-shadow: 0 0 15px var(--warning-glow);
+  border-color: var(--warning);
+}
+.glow-danger {
+  box-shadow: 0 0 15px var(--danger-glow);
+  border-color: var(--danger);
+}
+.glow-agent {
+  box-shadow: 0 0 15px var(--agent-glow);
+  border-color: var(--agent);
+}
+
+/* LED Blinkers */
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.2); }
+  50% { opacity: 0.3; transform: scale(0.85); filter: brightness(0.7); }
+}
+.led-success {
+  background-color: var(--success);
+  box-shadow: 0 0 10px var(--success), 0 0 3px #fff;
+  animation: pulse-led 2s infinite ease-in-out;
+}
+.led-info {
+  background-color: var(--info);
+  box-shadow: 0 0 10px var(--info), 0 0 3px #fff;
+  animation: pulse-led 2s infinite ease-in-out;
+}
+.led-warning {
+  background-color: var(--warning);
+  box-shadow: 0 0 10px var(--warning), 0 0 3px #fff;
+  animation: pulse-led 1.2s infinite ease-in-out;
+}
+.led-danger {
+  background-color: var(--danger);
+  box-shadow: 0 0 10px var(--danger), 0 0 4px #fff;
+  animation: pulse-led 0.8s infinite ease-in-out;
+}
+.led-agent {
+  background-color: var(--agent);
+  box-shadow: 0 0 10px var(--agent), 0 0 3px #fff;
+  animation: pulse-led 1.5s infinite ease-in-out;
+}
+
+/* Flow Particle Animation for Connections */
+@keyframes flow-particle {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.connection-flow-healthy {
+  stroke-dasharray: 6 6;
+  animation: flow-particle 1.2s linear infinite;
+  stroke: var(--success);
+}
+.connection-flow-warning {
+  stroke-dasharray: 6 6;
+  animation: flow-particle 0.8s linear infinite;
+  stroke: var(--warning);
+}
+.connection-flow-danger {
+  stroke-dasharray: 6 6;
+  animation: flow-particle 0.5s linear infinite;
+  stroke: var(--danger);
+}
+
+/* Terminal CRT Scanline effect */
+.crt-terminal {
+  position: relative;
+  overflow: hidden;
+}
+.crt-terminal::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 10;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+.crt-terminal::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: radial-gradient(circle, transparent 70%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Premium micro animations */
+.hover-scale {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+.hover-scale:hover {
+  transform: translateY(-2px);
+}
+.hud-glow {
+  position: relative;
+}
+.hud-glow::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+}
+
+/* Offline and Network Partition Connection Classes */
+.connection-offline {
+  filter: grayscale(1) opacity(0.5);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.connection-partition {
+  stroke-dasharray: 4 4;
+  animation: flow-particle 2.0s linear infinite;
+  stroke: var(--warning);
+  opacity: 0.6;
+}
+
+/* High Contrast Print Styles for Incident Exporting */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    background-image: none !important;
+  }
+  
+  .glass-card, .crt-terminal {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .glass-card::before, 
+  .glass-card::after, 
+  .crt-terminal::before, 
+  .crt-terminal::after {
+    display: none !important;
+  }
+
+  button, 
+  nav, 
+  .interactive-controls, 
+  .no-print,
+  #mitigation-controls,
+  #chat-input-area {
+    display: none !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6, p, span, div, pre, code {
+    color: #000000 !important;
+  }
+  
+  hr {
+    border-color: #666666 !important;
+  }
+}
+
